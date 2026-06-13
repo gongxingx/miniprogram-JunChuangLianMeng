@@ -1,0 +1,17 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="hero banner-red">
+    <text class="hero-title">军创联盟</text>
+    <text class="hero-sub">汇聚退役军人创业力量</text>
+  </view>
+  <view class="content card">
+    <text class="section-title">联盟简介</text>
+    <text class="paragraph">军创联盟是深圳市退役军人就业创业服务促进会旗下核心平台，致力于搭建退役军人创业者交流协作、资源对接、共同发展的桥梁。</text>
+    <text class="paragraph">联盟汇聚了一批具有创新精神和创业激情的退役军人企业家，涵盖科技、制造、服务等多个领域，形成互助共赢的创业生态。</text>
+    <view class="feature-list">
+      <view class="feature-item" wx:for="{{features}}" wx:key="*this">
+        <text class="feature-dot">✓</text>
+        <text class="feature-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

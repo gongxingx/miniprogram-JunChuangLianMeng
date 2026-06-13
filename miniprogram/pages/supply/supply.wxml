@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="banner-section">
+    <view class="banner-content">
+      <text class="banner-title">供需资源 · 高效对接</text>
+      <view class="banner-tags">
+        <text class="banner-tag">跨越社群边界</text>
+        <text class="banner-tag">链接无限商机</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="请输入搜索内容" value="{{searchText}}" bindinput="onSearchInput" />
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <view class="filter-item" wx:for="{{filters}}" wx:key="*this">
+      <text class="filter-text">{{item}}</text>
+      <text class="arrow-down">▾</text>
+    </view>
+  </view>
+
+  <scroll-view class="scroll-area" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}">
+    <view class="supply-list">
+      <view class="supply-card" wx:for="{{filteredList}}" wx:key="id" bindtap="onCardTap" data-id="{{item.id}}">
+        <view class="corner-ribbon corner-ribbon-{{item.type}}">
+          <view class="corner-ribbon-band">{{item.type === 'demand' ? '需' : '供'}}</view>
+        </view>
+        <text class="supply-title">{{item.title}}</text>
+        <view class="supply-meta-row">
+          <text class="supply-industry">{{item.industry}}</text>
+          <text class="category-tag">{{item.category}}</text>
+        </view>
+        <view class="supply-footer">
+          <text class="supply-date">更新于：{{item.updatedAt}}</text>
+          <view class="supply-stats">
+            <text class="stat-item">♡ {{item.likes}}</text>
+            <text class="stat-item">👁 {{item.views}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="list-footer">已经加载全部数据</view>
+    <view class="tab-bar-placeholder"></view>
+  </scroll-view>
+
+  <view class="fab-post" bindtap="onPost">
+    <text class="fab-icon">+</text>
+    <text class="fab-text">发布</text>
+  </view>
+
+  <view class="back-top" wx:if="{{showBackTop}}" bindtap="scrollToTop">
+    <text>↑</text>
+  </view>
+</view>

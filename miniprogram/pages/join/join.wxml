@@ -1,0 +1,24 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="hero banner-orange">
+    <text class="hero-icon">📣</text>
+    <text class="hero-title">欢迎加入</text>
+    <text class="hero-sub">深圳市退役军人就业创业服务促进会</text>
+  </view>
+
+  <view class="content card">
+    <text class="section-title">会员权益</text>
+    <view class="benefit-item" wx:for="{{benefits}}" wx:key="*this">
+      <text class="benefit-icon">★</text>
+      <text class="benefit-text">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="content card">
+    <text class="section-title">入会条件</text>
+    <text class="paragraph" wx:for="{{conditions}}" wx:key="*this">{{item}}</text>
+  </view>
+
+  <view class="action-area">
+    <button class="btn-primary apply-btn" bindtap="onApply">立即申请入会</button>
+  </view>
+</scroll-view>

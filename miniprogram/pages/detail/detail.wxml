@@ -1,0 +1,27 @@
+<scroll-view
+  class="page"
+  scroll-y
+  enhanced
+  show-scrollbar="{{false}}"
+  scroll-top="{{scrollTop}}"
+  bindscroll="onScroll"
+>
+  <view class="article">
+    <text class="article-title">{{article.title}}</text>
+    <view class="article-meta">
+      <text class="meta-source">{{article.source}}</text>
+      <text class="meta-date">{{article.date}}</text>
+    </view>
+
+    <block wx:for="{{blocks}}" wx:key="index">
+      <text class="paragraph" wx:if="{{item.type === 'text'}}">{{item.content}}</text>
+      <view class="article-image image-{{item.theme}}" wx:if="{{item.type === 'image'}}">
+        <text class="image-caption">{{item.caption}}</text>
+      </view>
+    </block>
+  </view>
+</scroll-view>
+
+<view class="back-top" wx:if="{{showBackTop}}" bindtap="scrollToTop">
+  <text>↑</text>
+</view>

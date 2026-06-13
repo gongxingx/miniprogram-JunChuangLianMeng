@@ -1,0 +1,60 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="header-section">
+    <view class="user-card">
+      <view class="avatar-wrapper">
+        <image
+          class="avatar"
+          src="{{isLoggedIn ? userInfo.avatarUrl : defaultAvatar}}"
+          mode="aspectFill"
+        />
+        <view class="apply-badge">申请加入</view>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{isLoggedIn ? userInfo.nickName : '未登录'}}</text>
+      </view>
+      <view class="profile-btn" bindtap="onProfileTap">
+        <text>{{isLoggedIn ? '个人资料' : '立即登录'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="services-section card">
+    <text class="section-title">我的服务</text>
+    <view class="services-grid">
+      <view
+        class="service-item"
+        wx:for="{{services}}"
+        wx:key="id"
+        bindtap="onServiceTap"
+        data-id="{{item.id}}"
+      >
+        <view class="service-icon">
+          <text>{{item.icon}}</text>
+        </view>
+        <text class="service-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section card">
+    <view
+      class="menu-item"
+      wx:for="{{menuItems}}"
+      wx:key="id"
+      bindtap="onMenuTap"
+      data-id="{{item.id}}"
+    >
+      <text class="menu-text">{{item.name}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+
+  <view class="footer-section">
+    <text class="footer-text">商协邦提供技术支持</text>
+  </view>
+  <view class="tab-bar-placeholder"></view>
+</scroll-view>

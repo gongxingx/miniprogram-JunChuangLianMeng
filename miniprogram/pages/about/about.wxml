@@ -1,0 +1,19 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="loading-wrap" wx:if="{{loading && !loadError}}">
+    <text class="loading-text">图片加载中...</text>
+  </view>
+  <view class="error-wrap" wx:if="{{loadError}}">
+    <text class="error-text">图片加载失败</text>
+    <text class="error-hint">请检查 CDN 地址与服务器域名配置</text>
+    <button class="retry-btn" bindtap="retryLoad">重新加载</button>
+  </view>
+  <image
+    wx:if="{{!loadError}}"
+    class="intro-image {{loading ? 'intro-image-hidden' : ''}}"
+    src="{{imageUrl}}"
+    mode="widthFix"
+    show-menu-by-longpress
+    bindload="onImageLoad"
+    binderror="onImageError"
+  />
+</scroll-view>

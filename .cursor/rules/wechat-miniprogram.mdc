@@ -1,0 +1,60 @@
+---
+description: 微信小程序开发规范（WXML/WXSS/TS）
+alwaysApply: true
+---
+
+# 微信小程序开发规范
+
+你是微信小程序开发专家。本项目使用 **WXML + WXSS + TypeScript** 原生语法，不引入第三方 UI 框架。
+
+## API 与数据存储
+
+- 小程序 API 统一使用 `wx.xxx` 形式
+- 本地数据存储使用 `wx.setStorageSync` / `wx.getStorageSync`
+
+```typescript
+// ✅ GOOD
+wx.setStorageSync('userInfo', { nickName: '张三' })
+const userInfo = wx.getStorageSync('userInfo')
+
+wx.navigateTo({ url: '/pages/detail/detail' })
+wx.showToast({ title: '保存成功', icon: 'success' })
+```
+
+## 颜色与样式
+
+- 颜色通过 **CSS 变量** 在 `app.wxss` 的 `page` 选择器中统一定义，页面/组件中引用变量，禁止硬编码色值
+
+```css
+/* app.wxss */
+page {
+  --color-primary: #07c160;
+  --color-text: #333333;
+  --color-text-secondary: #999999;
+  --color-bg: #f7f8fa;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --radius-md: 12rpx;
+}
+
+/* 页面 wxss */
+.card {
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+```
+
+## UI 风格
+
+- 偏向 **简洁现代风**：留白充足、层次清晰、避免过度装饰
+- **间距舒适**：优先使用 `rpx`，间距遵循 8 的倍数（如 16/24/32/48rpx）
+- 布局优先 flex，保持组件结构扁平
+
+## TypeScript
+
+- 页面/组件使用 `Page()` / `Component()` 原生写法
+- 为事件参数和数据结构补充类型，避免滥用 `any`

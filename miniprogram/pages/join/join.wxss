@@ -1,0 +1,89 @@
+.page {
+  height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.hero {
+  height: 320rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-orange {
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B00 100%);
+}
+
+.hero-icon {
+  font-size: 64rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.hero-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.hero-sub {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: var(--spacing-sm);
+  text-align: center;
+  padding: 0 var(--spacing-lg);
+}
+
+.content {
+  margin: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--spacing-sm) 0;
+}
+
+.benefit-icon {
+  color: var(--color-accent);
+  margin-right: var(--spacing-sm);
+  font-size: 28rpx;
+}
+
+.benefit-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.paragraph {
+  display: block;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-sm);
+}
+
+.action-area {
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xl);
+}
+
+.apply-btn {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: bold;
+}

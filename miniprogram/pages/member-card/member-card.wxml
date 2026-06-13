@@ -1,0 +1,33 @@
+<scroll-view class="page" scroll-y enhanced show-scrollbar="{{false}}">
+  <view class="card-preview">
+    <view class="card-header">
+      <view class="avatar">
+        <text class="avatar-text">{{card.name[0]}}</text>
+      </view>
+      <view class="card-info">
+        <text class="card-name">{{card.name}}</text>
+        <text class="card-role">{{card.role}}</text>
+        <text class="card-company">{{card.company}}</text>
+      </view>
+    </view>
+    <view class="card-divider"></view>
+    <view class="card-row">
+      <text class="row-label">手机</text>
+      <text class="row-value">{{card.phone}}</text>
+    </view>
+    <view class="card-row">
+      <text class="row-label">行业</text>
+      <text class="row-value">{{card.industry}}</text>
+    </view>
+    <view class="card-row">
+      <text class="row-label">地址</text>
+      <text class="row-value">{{card.address}}</text>
+    </view>
+  </view>
+
+  <view class="tips card">
+    <text class="tips-title">会员专属名片</text>
+    <text class="tips-text">会员可生成专属电子名片，一键分享至微信好友，展示个人与企业形象，拓展商务人脉。</text>
+    <button class="btn-primary share-btn" bindtap="onShare">分享名片</button>
+  </view>
+</scroll-view>

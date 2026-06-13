@@ -1,0 +1,75 @@
+<view class="page">
+  <view class="map-header">
+    <view class="header-tabs">
+      <text class="header-tab active">人脉地图</text>
+      <text class="header-tab">单位地图</text>
+    </view>
+    <view class="header-actions">
+      <text class="header-action">↗</text>
+      <text class="header-action">◎</text>
+    </view>
+  </view>
+
+  <map
+    id="contactMap"
+    class="map-view"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    show-location
+    bindmarkertap="onMarkerTap"
+  />
+
+  <view class="search-panel card">
+    <view class="search-row">
+      <view class="city-select">
+        <text>深圳市</text>
+        <text class="arrow-down">▾</text>
+      </view>
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input class="search-input" placeholder="搜索" value="{{searchText}}" bindinput="onSearchInput" />
+      </view>
+    </view>
+    <view class="filter-row">
+      <view class="filter-select">
+        <text>会内人脉</text>
+        <text class="arrow-down">▾</text>
+      </view>
+      <view class="filter-btn">区域</view>
+      <view class="filter-btn">筛选</view>
+      <view class="filter-btn">行业</view>
+    </view>
+  </view>
+
+  <view class="map-controls">
+    <view class="control-btn" bindtap="moveToLocation">◎</view>
+  </view>
+
+  <view class="list-toggle" bindtap="toggleList">
+    <text class="list-icon">☰</text>
+    <text>查看列表</text>
+  </view>
+
+  <view class="profile-card card" wx:if="{{showProfile}}">
+    <view class="profile-left">
+      <view class="profile-avatar">
+        <text class="avatar-text">{{person.name[0]}}</text>
+      </view>
+    </view>
+    <view class="profile-right">
+      <view class="profile-name-row">
+        <text class="profile-name">{{person.name}}</text>
+        <text class="profile-badge">{{person.role}}</text>
+      </view>
+      <text class="profile-company">✓ {{person.company}}</text>
+      <view class="profile-tags">
+        <text class="profile-tag">{{person.industry}}</text>
+      </view>
+      <view class="profile-distance">
+        <text>📍 {{person.distance}}</text>
+      </view>
+    </view>
+  </view>
+</view>
